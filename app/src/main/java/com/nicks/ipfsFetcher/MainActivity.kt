@@ -71,11 +71,7 @@ private fun IpfsScreen(
     var isNodeInfoExpanded by remember { mutableStateOf(false) }
 
     Column(
-        modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
@@ -131,7 +127,9 @@ private fun IpfsScreen(
             value = state.cidInput,
             onValueChange = onCidChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("CID") },
+            label = {
+                Text("CID")
+            },
             minLines = 2,
             keyboardOptions =
                 KeyboardOptions(
@@ -164,10 +162,7 @@ private fun IpfsScreen(
         }
 
         Card(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 180.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp),
         ) {
             Text(
                 text = state.resultText.ifBlank { "Результат появится здесь" },

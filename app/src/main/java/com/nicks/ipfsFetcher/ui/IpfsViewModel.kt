@@ -5,13 +5,13 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.nicks.ipfsFetcher.TEST_CID
 import com.nicks.ipfsFetcher.data.NabuRepository
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 data class IpfsUiState(
@@ -39,7 +39,9 @@ class IpfsViewModel(
     }
 
     fun onCidChange(value: String) {
-        _uiState.update { it.copy(cidInput = value) }
+        _uiState.update {
+            it.copy(cidInput = value)
+        }
     }
 
     fun fetchCurrentCid() {
@@ -83,20 +85,20 @@ class IpfsViewModel(
 
         pingJob =
             viewModelScope.launch {
-            repository
-                .pingNode()
-                .onSuccess { latency ->
-                    _uiState.update {
-                        it.copy(latencyText = "$latency ms")
+                repository
+                    .pingNode()
+                    .onSuccess { latency ->
+                        _uiState.update {
+                            it.copy(latencyText = "$latency ms")
+                        }
+                    }.onFailure { error ->
+                        _uiState.update {
+                            it.copy(
+                                latencyText = "n/a",
+                                statusMessage = error.toUserMessage(),
+                            )
+                        }
                     }
-                }.onFailure { error ->
-                    _uiState.update {
-                        it.copy(
-                            latencyText = "n/a",
-                            statusMessage = error.toUserMessage(),
-                        )
-                    }
-                }
             }
     }
 
